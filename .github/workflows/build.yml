@@ -1,0 +1,26 @@
+name: Build Hover Preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore
+      - run: dotnet build -c Release --no-restore
+      - run: |
+          mkdir package
+          cp bin/Release/net10.0/Jellyfin.Plugin.HoverPreview.dll meta.json icon.png thumb.png LICENSE package/
+          (cd package && zip ../HoverPreview-1.0.0.0.zip *)
+          md5sum HoverPreview-1.0.0.0.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HoverPreview-1.0.0.0
+          path: HoverPreview-1.0.0.0.zip

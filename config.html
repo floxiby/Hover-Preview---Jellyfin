@@ -1,0 +1,91 @@
+<div id="HoverPreviewConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-checkbox,emby-button"><style>#HoverPreviewConfigPage .hp-tabs{display:flex;flex-wrap:wrap;gap:.5em;margin:1em 0}#HoverPreviewConfigPage button{cursor:pointer;padding:.65em;border-radius:.4em;border:1px solid #888;background:transparent;color:inherit}#HoverPreviewConfigPage button[aria-selected=true]{background:#555}#HoverPreviewConfigPage .hp-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1em;margin:1em 0}#HoverPreviewConfigPage .hp-fields label{display:flex;justify-content:space-between;align-items:center;gap:.5em}#HoverPreviewConfigPage .hp-fields input[type=number]{width:6em}#HoverPreviewConfigPage .hp-wide{grid-column:1/-1}#HoverPreviewConfigPage [hidden]{display:none!important}#HoverPreviewConfigPage .hp-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2em}#hpSample{padding:1em;border-radius:14px;max-width:420px;overflow:hidden}#hpSample span{display:inline-block;margin:3px;padding:3px 7px;border-radius:5px}#hpOrder div{display:flex;gap:.4em;align-items:center;margin:.3em}#HoverPreviewConfigPage .hp-options{border-top:1px solid #8885;padding:.8em 0}#HoverPreviewConfigPage summary{cursor:pointer;font-weight:600}#HoverPreviewConfigPage .hp-fields label{min-width:0}#HoverPreviewConfigPage .hp-fields .hp-check{justify-content:flex-start}#HoverPreviewConfigPage aside{align-self:start;position:sticky;top:1em}#HoverPreviewConfigPage #hpSample *{color:inherit}#hpOrder{grid-column:1/-1}#hpOrder div{display:grid;grid-template-columns:minmax(0,1fr) 2.5em 2.5em;gap:.5em;align-items:center;padding:.3em .5em;border-bottom:1px solid #8884}#hpOrder button:disabled{opacity:.3}#hpSample{transform-origin:center}</style><div data-role="content"><div class="content-primary"><h2>Hover Preview <small>1.0.0</small></h2><p>Configuration globale. Enregistrez puis actualisez Jellyfin Web.</p><form id="hpConfigForm"><nav class="hp-tabs"><button type="button" data-tab="0" aria-selected="true">Général</button><button type="button" data-tab="1" aria-selected="false">Apparence</button><button type="button" data-tab="2" aria-selected="false">Contenu</button><button type="button" data-tab="3" aria-selected="false">Bandes-annonces</button><button type="button" data-tab="4" aria-selected="false">Avancé</button></nav><div class="hp-layout"><div><section data-panel="0" ><h3>Général</h3><div class="hp-fields"><label>Délai ouverture (ms)<input type="number" min="0" max="10000" required id="hpDelayMs" data-key="DelayMs"></label><label>Délai fermeture (ms)<input type="number" min="0" max="10000" required id="hpCloseDelayMs" data-key="CloseDelayMs"></label><label class="hp-check"><input type="checkbox" id="hpMovie" data-key="Movie"><span>Films</span></label><label class="hp-check"><input type="checkbox" id="hpSeries" data-key="Series"><span>Séries</span></label><label class="hp-check"><input type="checkbox" id="hpEpisode" data-key="Episode"><span>Épisodes</span></label><label class="hp-check"><input type="checkbox" id="hpDisableTouch" data-key="DisableTouch"><span>Désactivation tactile</span></label></div><button type="button" data-reset="0">Réinitialiser cette catégorie</button></section><section data-panel="1" hidden><h3>Apparence</h3><div class="hp-fields"><div class="hp-wide">Thèmes : <button type="button" data-theme="default">Original</button> <button type="button" data-theme="violet">Violet</button> <button type="button" data-theme="teal">Sarcelle</button></div><label>Fond<input type="color" id="hpBackground" data-key="Background"></label><label>Accent<input type="color" id="hpAccent" data-key="Accent"></label></div><details class="hp-options"><summary>Couleurs et bordure</summary><div class="hp-fields"><label>Texte<input type="color" id="hpTextColor" data-key="TextColor"></label><label>Couleur bordure<input type="color" id="hpBorderColor" data-key="BorderColor"></label><label>Épaisseur bordure (px)<input type="number" min="0" max="8" required id="hpBorderWidth" data-key="BorderWidth"></label></div></details><details class="hp-options"><summary>Animation</summary><div class="hp-fields"><label>Durée animation (ms)<input type="number" min="0" max="10000" required id="hpAnimationMs" data-key="AnimationMs"></label><label>Animation<select id="hpAnimation" data-key="Animation"><option value="slide">Glissement</option><option value="fade">Fondu</option><option value="scale">Zoom</option><option value="none">Aucune</option></select></label><button type="button" id="hpTestAnimation">Tester l’animation</button></div></details><button type="button" data-reset="1">Réinitialiser cette catégorie</button></section><section data-panel="2" hidden><h3>Contenu</h3><div class="hp-fields"><label class="hp-check"><input type="checkbox" id="hpDate" data-key="Date"><span>Date de sortie</span></label><label class="hp-check"><input type="checkbox" id="hpRuntime" data-key="Runtime"><span>Durée</span></label><label class="hp-check"><input type="checkbox" id="hpRating" data-key="Rating"><span>Note</span></label><label class="hp-check"><input type="checkbox" id="hpOfficialRating" data-key="OfficialRating"><span>Classification</span></label><label class="hp-check"><input type="checkbox" id="hpGenres" data-key="Genres"><span>Genres</span></label><label class="hp-check"><input type="checkbox" id="hpQuality" data-key="Quality"><span>Badges techniques</span></label><label class="hp-check"><input type="checkbox" id="hpOverview" data-key="Overview"><span>Synopsis</span></label><label class="hp-check"><input type="checkbox" id="hpLogo" data-key="Logo"><span>Logo</span></label><label>Format date<select id="hpDateFormat" data-key="DateFormat"><option value="full">Date complète</option><option value="year">Année</option></select></label><label>Style badges<select id="hpBadgeStyle" data-key="BadgeStyle"><option value="filled">Plein</option><option value="outline">Contour</option><option value="plain">Texte</option></select></label></div><details class="hp-options"><summary>Réglages du synopsis</summary><div class="hp-fields"><label>Lignes synopsis<input type="number" min="1" max="30" required id="hpOverviewLines" data-key="OverviewLines"></label></div></details><details class="hp-options"><summary>Ordre des métadonnées</summary><div class="hp-fields"><label>Ordre des blocs<input type="hidden" id="hpMetadataOrder" data-key="MetadataOrder"></label><div id="hpOrder"></div></div></details><details class="hp-options"><summary>Catégories de badges</summary><div class="hp-fields"><label class="hp-check"><input type="checkbox" id="hpResolution" data-key="Resolution"><span>Qualité vidéo</span></label><label class="hp-check"><input type="checkbox" id="hpVideoCodec" data-key="VideoCodec"><span>Encodage vidéo</span></label><label class="hp-check"><input type="checkbox" id="hpDynamicRange" data-key="DynamicRange"><span>Plage dynamique</span></label><label class="hp-check"><input type="checkbox" id="hpAudioCodec" data-key="AudioCodec"><span>Encodage audio</span></label><label class="hp-check"><input type="checkbox" id="hpAudioTech" data-key="AudioTech"><span>Technologie audio</span></label><label class="hp-check"><input type="checkbox" id="hpAudioChannels" data-key="AudioChannels"><span>Canaux audio</span></label></div></details><button type="button" data-reset="2">Réinitialiser cette catégorie</button></section><section data-panel="3" hidden><h3>Bandes-annonces</h3><div class="hp-fields"><p class="hp-wide">Priorité : bande-annonce locale, puis YouTube si autorisé.</p><label>Délai avant lecture (ms)<input type="number" min="0" max="10000" required id="hpTrailerDelayMs" data-key="TrailerDelayMs"></label><label class="hp-check"><input type="checkbox" id="hpYouTube" data-key="YouTube"><span>Autoriser YouTube</span></label><label class="hp-check"><input type="checkbox" id="hpReturnToImage" data-key="ReturnToImage"><span>Retour à l’image en fin de lecture</span></label></div><button type="button" data-reset="3">Réinitialiser cette catégorie</button></section><section data-panel="4" hidden><h3>Avancé</h3><div class="hp-fields"><div class="hp-wide"><button type="button" id="hpExport">Exporter JSON</button> <button type="button" id="hpImport">Importer JSON</button><input type="file" accept=".json,application/json" id="hpFile" hidden></div></div></section></div><aside><h3>Aperçu en direct</h3><p>Exemple fictif, sans lecture vidéo.</p><div style="padding:12px;background:repeating-conic-gradient(#666 0% 25%,#444 0% 50%) 0 0/24px 24px;border-radius:8px"><div id="hpSample"></div></div></aside></div><p id="hpStatus" role="status"></p><p><button is="emby-button" type="submit" class="raised button-submit block">Enregistrer</button></p></form></div></div><script>
+(function () { const page = document.querySelector('#HoverPreviewConfigPage'), id = 'aa2e0913-bf31-4d60-9301-7f38fe684cad', defaults = { "DelayMs": 550, "TrailerDelayMs": 50, "CloseDelayMs": 250, "AnimationMs": 150, "Movie": true, "Series": true, "Episode": true, "Date": true, "Runtime": true, "Rating": true, "OfficialRating": true, "Genres": true, "Quality": true, "Overview": true, "Logo": true, "YouTube": true, "DisableTouch": true, "Background": "#141720", "Accent": "#484f69", "TextColor": "#ffffff", "BorderColor": "#ffffff", "BorderWidth": 1, "Animation": "slide", "OverviewLines": 5, "DateFormat": "full", "MetadataOrder": "technical,date,runtime,rating,classification,genres,overview", "BadgeStyle": "filled", "ReturnToImage": true, "Resolution": true, "VideoCodec": true, "DynamicRange": true, "AudioCodec": true, "AudioTech": true, "AudioChannels": true }, groups = [["DelayMs", "CloseDelayMs", "Movie", "Series", "Episode", "DisableTouch"], ["AnimationMs", "Background", "Accent", "TextColor", "BorderColor", "BorderWidth", "Animation"], ["Date", "Runtime", "Rating", "OfficialRating", "Genres", "Quality", "Overview", "Logo", "OverviewLines", "DateFormat", "MetadataOrder", "BadgeStyle", "Resolution", "VideoCodec", "DynamicRange", "AudioCodec", "AudioTech", "AudioChannels"], ["TrailerDelayMs", "YouTube", "ReturnToImage"], []]; let config; const el = k => page.querySelector('#hp' + k), fixed = { "Opacity": 100, "Position": "auto", "LogoHeight": 70, "Diagnostic": false, "ResolutionColor": "#4479ba", "VideoCodecColor": "#805487", "DynamicRangeColor": "#a67b36", "AudioCodecColor": "#408e7e", "AudioTechColor": "#8c659c", "AudioChannelsColor": "#626c7a" }, keys = Object.keys(defaults), order = defaults.MetadataOrder.split(','); function valid(k, v) { const e = el(k), d = defaults[k]; if (typeof d === 'boolean')
+    return typeof v === 'boolean' ? v : d; if (typeof d === 'number')
+    return typeof v === 'number' && Number.isFinite(v) ? Math.max(+e.min, Math.min(+e.max, Math.round(v))) : d; if (e.type === 'color')
+    return /^#[0-9a-f]{6}$/i.test(v) ? v : d; if (k === 'MetadataOrder') {
+    const a = typeof v === 'string' ? v.split(',') : [];
+    return [...new Set(a.filter(x => order.includes(x)).concat(order))].join(',');
+} return [...e.options].some(o => o.value === v) ? v : d; } function fill(c) { for (const k of keys) {
+    const e = el(k), v = valid(k, c[k]);
+    if (e.type === 'checkbox')
+        e.checked = v;
+    else
+        e.value = v;
+} refresh(); } function read() { return Object.fromEntries(keys.map(k => { const e = el(k); return [k, valid(k, e.type === 'checkbox' ? e.checked : e.type === 'number' ? Number(e.value) : e.value)]; })); } function refresh() { const c = { ...fixed, ...read() }, s = el('Sample'); s.replaceChildren(); s.style.setProperty('background-color', c.Background + Math.round(c.Opacity * 255 / 100).toString(16).padStart(2, '0'), 'important'); s.style.setProperty('color', c.TextColor, 'important'); s.style.setProperty('border', `${c.BorderWidth}px solid ${c.BorderColor}`, 'important'); const title = document.createElement('h2'); title.textContent = c.Logo ? 'DRAGONS' : 'Dragons'; title.style.fontSize = c.Logo ? Math.round(c.LogoHeight * .65) + 'px' : '20px'; s.append(title); const samples = { date: c.Date && (c.DateFormat === 'year' ? '2010' : '31/03/2010'), runtime: c.Runtime && '1h38', rating: c.Rating && '★ 8.1', classification: c.OfficialRating && 'PG', genres: c.Genres && 'Animation · Aventure', overview: c.Overview && 'Un jeune Viking se lie d’amitié avec un dragon. Ensemble, ils découvrent un monde insoupçonné et remettent en question les traditions de leur village.' }; function badge(t, col) { const b = document.createElement('span'); b.textContent = t; if (c.BadgeStyle === 'filled')
+    b.style.background = col;
+else if (c.BadgeStyle === 'outline')
+    b.style.border = '1px solid ' + col; s.append(b); } for (const k of c.MetadataOrder.split(',')) {
+    if (k === 'technical') {
+        if (c.Quality)
+            for (const [a, t] of Object.entries({ Resolution: '4K', VideoCodec: 'HEVC', DynamicRange: 'HDR10', AudioCodec: 'TrueHD', AudioTech: 'Atmos', AudioChannels: '7.1' }))
+                if (c[a])
+                    badge(t, c[a + 'Color']);
+    }
+    else if (samples[k]) {
+        if (k === 'overview' || k === 'genres') {
+            const p = document.createElement('p');
+            p.textContent = samples[k];
+            if (k === 'overview')
+                p.style.cssText = `display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:${c.OverviewLines};overflow:hidden`;
+            s.append(p);
+        }
+        else
+            badge(samples[k], c.Accent);
+    }
+} const o = el('Order'); if (o.dataset.order === c.MetadataOrder)
+    return; o.dataset.order = c.MetadataOrder; o.replaceChildren(); const a = c.MetadataOrder.split(','); a.forEach((k, i) => { const r = document.createElement('div'); const name = document.createElement('span'); name.textContent = ({ technical: 'Badges techniques', date: 'Date', runtime: 'Durée', rating: 'Note', classification: 'Classification', genres: 'Genres', overview: 'Synopsis' })[k]; r.append(name); for (const d of [-1, 1]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = d < 0 ? '↑' : '↓';
+    b.disabled = i + d < 0 || i + d >= a.length;
+    b.onclick = () => { [a[i], a[i + d]] = [a[i + d], a[i]]; el('MetadataOrder').value = a.join(','); refresh(); };
+    r.append(b);
+} o.append(r); }); } for (const k of keys) {
+    const e = el(k);
+    e.addEventListener('input', refresh);
+    e.addEventListener('change', refresh);
+    e.addEventListener('click', () => queueMicrotask(refresh));
+} page.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { page.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b))); page.querySelectorAll('[data-panel]').forEach(x => x.hidden = x.dataset.panel !== b.dataset.tab); }); page.querySelectorAll('[data-reset]').forEach(b => b.onclick = () => { const c = read(); for (const k of groups[+b.dataset.reset])
+    if (keys.includes(k))
+        c[k] = defaults[k]; fill(c); el('Status').textContent = 'Catégorie réinitialisée. Enregistrez pour appliquer.'; }); page.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { const c = read(); Object.assign(c, b.dataset.theme === 'violet' ? { Background: '#241c30', Accent: '#805487', TextColor: '#ffffff', BorderColor: '#805487' } : b.dataset.theme === 'teal' ? { Background: '#19302e', Accent: '#408e7e', TextColor: '#ffffff', BorderColor: '#5dc3ac' } : { Background: defaults.Background, Accent: defaults.Accent, TextColor: defaults.TextColor, BorderColor: defaults.BorderColor }); fill(c); }); let demoToken = 0; el('TestAnimation').onclick = async () => { const token = ++demoToken, c = read(), s = el('Sample'); s.getAnimations().forEach(a => a.cancel()); if (c.Animation === 'none' || !c.AnimationMs) {
+    el('Animation').title = 'Aucune animation sélectionnée';
+    return;
+} const out = { opacity: 0, transform: c.Animation === 'slide' ? 'translateY(5px)' : c.Animation === 'scale' ? 'scale(.96)' : 'none' }, start = { ...out, transform: c.Animation === 'slide' ? 'translateY(7px)' : out.transform }, visible = { opacity: 1, transform: 'none' }; try {
+    await s.animate([visible, out], { duration: c.AnimationMs, easing: 'ease', fill: 'forwards' }).finished;
+    if (token !== demoToken)
+        return;
+    s.getAnimations().forEach(a => a.cancel());
+    await s.animate([start, visible], { duration: c.AnimationMs, easing: 'ease' }).finished;
+}
+catch { } }; el('Export').onclick = () => { const u = URL.createObjectURL(new Blob([JSON.stringify(read(), null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = 'hover-preview-config.json'; document.body.append(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(u); }, 30000); el('Status').textContent = 'Export JSON demandé.'; }; el('Import').onclick = () => el('File').click(); el('File').onchange = async () => { try {
+    const f = el('File').files[0];
+    if (!f)
+        return;
+    if (f.size > 100000)
+        throw Error('Fichier trop volumineux');
+    const x = JSON.parse(await f.text());
+    if (!x || typeof x !== 'object' || Array.isArray(x) || !keys.some(k => Object.hasOwn(x, k)))
+        throw Error('Configuration invalide');
+    fill({ ...read(), ...Object.fromEntries(keys.filter(k => Object.hasOwn(x, k)).map(k => [k, x[k]])) });
+    el('Status').textContent = 'Import chargé. Enregistrez pour appliquer.';
+}
+catch (e) {
+    el('Status').textContent = e.message;
+}
+finally {
+    el('File').value = '';
+} }; page.addEventListener('pageshow', async () => { Dashboard.showLoadingMsg(); try {
+    config = await ApiClient.getPluginConfiguration(id);
+    fill({ ...defaults, ...config });
+}
+finally {
+    Dashboard.hideLoadingMsg();
+} }); page.querySelector('form').addEventListener('submit', async (e) => { e.preventDefault(); if (!config)
+    return; Dashboard.showLoadingMsg(); try {
+    config = read();
+    Dashboard.processPluginConfigurationUpdateResult(await ApiClient.updatePluginConfiguration(id, config));
+}
+finally {
+    Dashboard.hideLoadingMsg();
+} }); fill(defaults); })();
+</script></div>

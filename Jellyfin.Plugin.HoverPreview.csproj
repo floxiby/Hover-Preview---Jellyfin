@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0.0</Version>
+    <AssemblyName>Jellyfin.Plugin.HoverPreview</AssemblyName>
+    <RootNamespace>Jellyfin.Plugin.HoverPreview</RootNamespace>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Jellyfin.Controller" Version="12.4.0" />
+    <PackageReference Include="Jellyfin.Model" Version="12.4.0" />
+    <PackageReference Include="Jellyfin.Common" Version="12.4.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="config.html" LogicalName="Jellyfin.Plugin.HoverPreview.config.html" />
+    <EmbeddedResource Include="hover-preview.js" LogicalName="Jellyfin.Plugin.HoverPreview.hover-preview.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="meta.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

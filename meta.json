@@ -1,0 +1,14 @@
+{
+  "category": "General",
+  "changelog": "Initial public release based on validated 0.5.0.",
+  "description": "Hover cards with metadata, synopsis and local/YouTube trailers for Jellyfin Web.",
+  "guid": "aa2e0913-bf31-4d60-9301-7f38fe684cad",
+  "name": "Hover Preview",
+  "overview": "Movie, series, and episode previews on hover.",
+  "owner": "floxiby",
+  "status": "Active",
+  "targetAbi": "12.4.0.0",
+  "timestamp": "2026-12-15T00:00:00.0000000Z",
+  "version": "1.0.0.0",
+  "imagePath": "thumb.png"
+}
