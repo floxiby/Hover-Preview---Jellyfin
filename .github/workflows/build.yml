@@ -3,8 +3,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish validated release and update catalog'
+        type: boolean
+        default: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,3 +29,31 @@ jobs:
         with:
           name: HoverPreview-1.0.0.0
           path: HoverPreview-1.0.0.0.zip
+      - name: Publish release and catalog
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v1.0.0
+          archive=HoverPreview-1.0.0.0.zip
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$tag" "$archive" --target "$GITHUB_SHA" --title "Hover Preview 1.0.0" --notes "Initial public release."
+          python - <<'PY'
+          import json, hashlib, datetime
+          from pathlib import Path
+          meta = json.loads(Path('meta.json').read_text())
+          archive = Path('HoverPreview-1.0.0.0.zip')
+          entry = {k: meta[k] for k in ('guid','name','overview','description','owner','category')}
+          entry['imageUrl'] = 'https://raw.githubusercontent.com/floxiby/Hover-Preview---Jellyfin/main/thumb.png'
+          entry['versions'] = [dict(version=meta['version'], changelog=meta['changelog'], targetAbi=meta['targetAbi'], sourceUrl='https://github.com/floxiby/Hover-Preview---Jellyfin/releases/download/v1.0.0/'+archive.name, checksum=hashlib.md5(archive.read_bytes()).hexdigest(), timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat())]
+          Path('manifest.json').write_text(json.dumps([entry], indent=2)+'\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Publish Hover Preview 1.0.0 catalog"
+          git push origin HEAD:main
