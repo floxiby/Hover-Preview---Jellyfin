@@ -10,5 +10,7 @@ public sealed class HoverPreviewServiceRegistrator : IPluginServiceRegistrator
     public void RegisterServices(IServiceCollection services, IServerApplicationHost applicationHost)
     {
         services.AddTransient<IStartupFilter, HoverPreviewStartupFilter>();
+        services.AddSingleton<TrailerRuleStore>();
+        services.AddSingleton<TrailerVerifier>();
     }
 }

@@ -24,7 +24,7 @@ public sealed class HoverPreviewStartupFilter : IStartupFilter
 public sealed class HoverPreviewMiddleware
 {
     private const string AssetPath = "/HoverPreview/assets/hover-preview.js";
-    private const string Injection = "<!-- HoverPreview -->\n<script defer src=\"../HoverPreview/assets/hover-preview.js?v=1.0.0.0\"></script>";
+    private const string Injection = "<!-- HoverPreview -->\n<script defer src=\"../HoverPreview/assets/hover-preview.js?v=1.1.0.0\"></script>";
     private readonly RequestDelegate _next;
     private readonly ILogger<HoverPreviewMiddleware> _logger;
     private static readonly Lazy<string> Script = new(LoadScript);

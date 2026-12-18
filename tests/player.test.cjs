@@ -1,0 +1,21 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const script = fs.readFileSync(path.join(__dirname,'../hover-preview.js'),'utf8');
+const code = script.slice(script.indexOf('    function externalPlayer('),script.indexOf('    const playerCleanup'));
+const ctx = { URL, location:{origin:'https://jellyfin.example.com'}, encodeURIComponent };
+vm.createContext(ctx);
+vm.runInContext(code,ctx);
+const p = candidate => ctx.externalPlayer(candidate);
+assert.match(p({provider:'youtube',url:'https://www.youtube.com/watch?v=gRZe0nyex-U'}).src,
+    /^https:\/\/www.youtube-nocookie.com\/embed\/gRZe0nyex-U\?autoplay=1&mute=1/);
+assert.match(p({provider:'vimeo',url:'https://vimeo.com/1234'}).src, /^https:\/\/player.vimeo.com\/video\/1234/);
+assert.match(p({provider:'dailymotion',url:'https://www.dailymotion.com/video/x123'}).src, /^https:\/\/www.dailymotion.com\/embed\/video\/x123/);
+assert.equal(p({provider:'direct',url:'https://video.example.com/trailer.webm'}).direct,true);
+assert.equal(p({provider:'youtube',url:'https://www.youtube.com.evil.example.com/watch?v=gRZe0nyex-U'}),null);
+assert.equal(p({provider:'direct',url:'https://user:pass@video.example.com/trailer.mp4'}),null);
+assert.equal(p({provider:'direct',url:'javascript:alert(1)'}),null);
+assert.equal(p({provider:'youtube',url:'https://www.youtube.com/watch?v=bad'}),null);
+assert.equal(p({provider:'vimeo',url:'https://vimeo.com/1234/evil'}),null);
+console.log('9 player URL checks passed');

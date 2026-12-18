@@ -1,4 +1,78 @@
-<div id="HoverPreviewConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-checkbox,emby-button"><style>#HoverPreviewConfigPage .hp-tabs{display:flex;flex-wrap:wrap;gap:.5em;margin:1em 0}#HoverPreviewConfigPage button{cursor:pointer;padding:.65em;border-radius:.4em;border:1px solid #888;background:transparent;color:inherit}#HoverPreviewConfigPage button[aria-selected=true]{background:#555}#HoverPreviewConfigPage .hp-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1em;margin:1em 0}#HoverPreviewConfigPage .hp-fields label{display:flex;justify-content:space-between;align-items:center;gap:.5em}#HoverPreviewConfigPage .hp-fields input[type=number]{width:6em}#HoverPreviewConfigPage .hp-wide{grid-column:1/-1}#HoverPreviewConfigPage [hidden]{display:none!important}#HoverPreviewConfigPage .hp-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2em}#hpSample{padding:1em;border-radius:14px;max-width:420px;overflow:hidden}#hpSample span{display:inline-block;margin:3px;padding:3px 7px;border-radius:5px}#hpOrder div{display:flex;gap:.4em;align-items:center;margin:.3em}#HoverPreviewConfigPage .hp-options{border-top:1px solid #8885;padding:.8em 0}#HoverPreviewConfigPage summary{cursor:pointer;font-weight:600}#HoverPreviewConfigPage .hp-fields label{min-width:0}#HoverPreviewConfigPage .hp-fields .hp-check{justify-content:flex-start}#HoverPreviewConfigPage aside{align-self:start;position:sticky;top:1em}#HoverPreviewConfigPage #hpSample *{color:inherit}#hpOrder{grid-column:1/-1}#hpOrder div{display:grid;grid-template-columns:minmax(0,1fr) 2.5em 2.5em;gap:.5em;align-items:center;padding:.3em .5em;border-bottom:1px solid #8884}#hpOrder button:disabled{opacity:.3}#hpSample{transform-origin:center}</style><div data-role="content"><div class="content-primary"><h2>Hover Preview <small>1.0.0</small></h2><p>Configuration globale. Enregistrez puis actualisez Jellyfin Web.</p><form id="hpConfigForm"><nav class="hp-tabs"><button type="button" data-tab="0" aria-selected="true">Général</button><button type="button" data-tab="1" aria-selected="false">Apparence</button><button type="button" data-tab="2" aria-selected="false">Contenu</button><button type="button" data-tab="3" aria-selected="false">Bandes-annonces</button><button type="button" data-tab="4" aria-selected="false">Avancé</button></nav><div class="hp-layout"><div><section data-panel="0" ><h3>Général</h3><div class="hp-fields"><label>Délai ouverture (ms)<input type="number" min="0" max="10000" required id="hpDelayMs" data-key="DelayMs"></label><label>Délai fermeture (ms)<input type="number" min="0" max="10000" required id="hpCloseDelayMs" data-key="CloseDelayMs"></label><label class="hp-check"><input type="checkbox" id="hpMovie" data-key="Movie"><span>Films</span></label><label class="hp-check"><input type="checkbox" id="hpSeries" data-key="Series"><span>Séries</span></label><label class="hp-check"><input type="checkbox" id="hpEpisode" data-key="Episode"><span>Épisodes</span></label><label class="hp-check"><input type="checkbox" id="hpDisableTouch" data-key="DisableTouch"><span>Désactivation tactile</span></label></div><button type="button" data-reset="0">Réinitialiser cette catégorie</button></section><section data-panel="1" hidden><h3>Apparence</h3><div class="hp-fields"><div class="hp-wide">Thèmes : <button type="button" data-theme="default">Original</button> <button type="button" data-theme="violet">Violet</button> <button type="button" data-theme="teal">Sarcelle</button></div><label>Fond<input type="color" id="hpBackground" data-key="Background"></label><label>Accent<input type="color" id="hpAccent" data-key="Accent"></label></div><details class="hp-options"><summary>Couleurs et bordure</summary><div class="hp-fields"><label>Texte<input type="color" id="hpTextColor" data-key="TextColor"></label><label>Couleur bordure<input type="color" id="hpBorderColor" data-key="BorderColor"></label><label>Épaisseur bordure (px)<input type="number" min="0" max="8" required id="hpBorderWidth" data-key="BorderWidth"></label></div></details><details class="hp-options"><summary>Animation</summary><div class="hp-fields"><label>Durée animation (ms)<input type="number" min="0" max="10000" required id="hpAnimationMs" data-key="AnimationMs"></label><label>Animation<select id="hpAnimation" data-key="Animation"><option value="slide">Glissement</option><option value="fade">Fondu</option><option value="scale">Zoom</option><option value="none">Aucune</option></select></label><button type="button" id="hpTestAnimation">Tester l’animation</button></div></details><button type="button" data-reset="1">Réinitialiser cette catégorie</button></section><section data-panel="2" hidden><h3>Contenu</h3><div class="hp-fields"><label class="hp-check"><input type="checkbox" id="hpDate" data-key="Date"><span>Date de sortie</span></label><label class="hp-check"><input type="checkbox" id="hpRuntime" data-key="Runtime"><span>Durée</span></label><label class="hp-check"><input type="checkbox" id="hpRating" data-key="Rating"><span>Note</span></label><label class="hp-check"><input type="checkbox" id="hpOfficialRating" data-key="OfficialRating"><span>Classification</span></label><label class="hp-check"><input type="checkbox" id="hpGenres" data-key="Genres"><span>Genres</span></label><label class="hp-check"><input type="checkbox" id="hpQuality" data-key="Quality"><span>Badges techniques</span></label><label class="hp-check"><input type="checkbox" id="hpOverview" data-key="Overview"><span>Synopsis</span></label><label class="hp-check"><input type="checkbox" id="hpLogo" data-key="Logo"><span>Logo</span></label><label>Format date<select id="hpDateFormat" data-key="DateFormat"><option value="full">Date complète</option><option value="year">Année</option></select></label><label>Style badges<select id="hpBadgeStyle" data-key="BadgeStyle"><option value="filled">Plein</option><option value="outline">Contour</option><option value="plain">Texte</option></select></label></div><details class="hp-options"><summary>Réglages du synopsis</summary><div class="hp-fields"><label>Lignes synopsis<input type="number" min="1" max="30" required id="hpOverviewLines" data-key="OverviewLines"></label></div></details><details class="hp-options"><summary>Ordre des métadonnées</summary><div class="hp-fields"><label>Ordre des blocs<input type="hidden" id="hpMetadataOrder" data-key="MetadataOrder"></label><div id="hpOrder"></div></div></details><details class="hp-options"><summary>Catégories de badges</summary><div class="hp-fields"><label class="hp-check"><input type="checkbox" id="hpResolution" data-key="Resolution"><span>Qualité vidéo</span></label><label class="hp-check"><input type="checkbox" id="hpVideoCodec" data-key="VideoCodec"><span>Encodage vidéo</span></label><label class="hp-check"><input type="checkbox" id="hpDynamicRange" data-key="DynamicRange"><span>Plage dynamique</span></label><label class="hp-check"><input type="checkbox" id="hpAudioCodec" data-key="AudioCodec"><span>Encodage audio</span></label><label class="hp-check"><input type="checkbox" id="hpAudioTech" data-key="AudioTech"><span>Technologie audio</span></label><label class="hp-check"><input type="checkbox" id="hpAudioChannels" data-key="AudioChannels"><span>Canaux audio</span></label></div></details><button type="button" data-reset="2">Réinitialiser cette catégorie</button></section><section data-panel="3" hidden><h3>Bandes-annonces</h3><div class="hp-fields"><p class="hp-wide">Priorité : bande-annonce locale, puis YouTube si autorisé.</p><label>Délai avant lecture (ms)<input type="number" min="0" max="10000" required id="hpTrailerDelayMs" data-key="TrailerDelayMs"></label><label class="hp-check"><input type="checkbox" id="hpYouTube" data-key="YouTube"><span>Autoriser YouTube</span></label><label class="hp-check"><input type="checkbox" id="hpReturnToImage" data-key="ReturnToImage"><span>Retour à l’image en fin de lecture</span></label></div><button type="button" data-reset="3">Réinitialiser cette catégorie</button></section><section data-panel="4" hidden><h3>Avancé</h3><div class="hp-fields"><div class="hp-wide"><button type="button" id="hpExport">Exporter JSON</button> <button type="button" id="hpImport">Importer JSON</button><input type="file" accept=".json,application/json" id="hpFile" hidden></div></div></section></div><aside><h3>Aperçu en direct</h3><p>Exemple fictif, sans lecture vidéo.</p><div style="padding:12px;background:repeating-conic-gradient(#666 0% 25%,#444 0% 50%) 0 0/24px 24px;border-radius:8px"><div id="hpSample"></div></div></aside></div><p id="hpStatus" role="status"></p><p><button is="emby-button" type="submit" class="raised button-submit block">Enregistrer</button></p></form></div></div><script>
+<div id="HoverPreviewConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-checkbox,emby-button"><style>#HoverPreviewConfigPage .hp-tabs{display:flex;flex-wrap:wrap;gap:.5em;margin:1em 0}#HoverPreviewConfigPage button{cursor:pointer;padding:.65em;border-radius:.4em;border:1px solid #888;background:transparent;color:inherit}#HoverPreviewConfigPage button[aria-selected=true]{background:#555}#HoverPreviewConfigPage .hp-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1em;margin:1em 0}#HoverPreviewConfigPage .hp-fields label{display:flex;justify-content:space-between;align-items:center;gap:.5em}#HoverPreviewConfigPage .hp-fields input[type=number]{width:6em}#HoverPreviewConfigPage .hp-wide{grid-column:1/-1}#HoverPreviewConfigPage [hidden]{display:none!important}#HoverPreviewConfigPage .hp-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2em}#hpSample{padding:1em;border-radius:14px;max-width:420px;overflow:hidden}#hpSample span{display:inline-block;margin:3px;padding:3px 7px;border-radius:5px}#hpOrder div{display:flex;gap:.4em;align-items:center;margin:.3em}#HoverPreviewConfigPage .hp-options{border-top:1px solid #8885;padding:.8em 0}#HoverPreviewConfigPage summary{cursor:pointer;font-weight:600}#HoverPreviewConfigPage .hp-fields label{min-width:0}#HoverPreviewConfigPage .hp-fields .hp-check{justify-content:flex-start}#HoverPreviewConfigPage aside{align-self:start;position:sticky;top:1em}#HoverPreviewConfigPage #hpSample *{color:inherit}#hpOrder{grid-column:1/-1}#hpOrder div{display:grid;grid-template-columns:minmax(0,1fr) 2.5em 2.5em;gap:.5em;align-items:center;padding:.3em .5em;border-bottom:1px solid #8884}#hpOrder button:disabled{opacity:.3}#hpSample{transform-origin:center}
+#HoverPreviewConfigPage .hp-main-tabs{border-bottom:1px solid #8885;padding-bottom:1em;gap:.8em}
+#HoverPreviewConfigPage .hp-main-tabs button{font-weight:600;padding:.8em 1.1em}
+#HoverPreviewConfigPage .hp-main-tabs button[aria-selected=true],#HoverPreviewConfigPage .hp-primary{background:#356e85;border-color:#528da2;color:#fff}
+#HoverPreviewConfigPage .hp-audit-head{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+#HoverPreviewConfigPage .hp-audit-head h3{margin-bottom:0}
+#HoverPreviewConfigPage .hp-audit-head p{opacity:.8;margin:.4em 0}
+#HoverPreviewConfigPage .hp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6em;margin:1em 0}
+#HoverPreviewConfigPage .hp-stat{border:1px solid #8885;border-radius:8px;padding:.8em;min-width:0}
+#HoverPreviewConfigPage .hp-stat strong{display:block;font-size:1.55em}
+#HoverPreviewConfigPage .hp-stat span{font-size:.87em;opacity:.8}
+#HoverPreviewConfigPage .hp-audit-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.7em;margin:1em 0}
+#HoverPreviewConfigPage .hp-audit-filters label,#HoverPreviewConfigPage .hp-edit label{display:flex;flex-direction:column;gap:.4em;font-size:.9em}
+#HoverPreviewConfigPage .hp-audit-filters input,#HoverPreviewConfigPage .hp-audit-filters select,#HoverPreviewConfigPage .hp-edit input,#HoverPreviewConfigPage .hp-edit select{width:100%;box-sizing:border-box;padding:.65em;border:1px solid #8887;border-radius:5px;background:#8882;color:inherit}
+#HoverPreviewConfigPage select option{background:#252525;color:#fff}
+#HoverPreviewConfigPage .hp-audit-row{border:1px solid #8885;border-radius:8px;margin:.6em 0;overflow:hidden}
+#HoverPreviewConfigPage .hp-row-head{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,auto) auto;align-items:center;gap:.8em;padding:.6em}
+#HoverPreviewConfigPage .hp-poster{width:48px;height:68px;object-fit:cover;border-radius:4px;background:#8883}
+#HoverPreviewConfigPage .hp-row-title{min-width:0;overflow-wrap:anywhere}
+#HoverPreviewConfigPage .hp-row-title a{color:inherit;font-weight:600}
+#HoverPreviewConfigPage .hp-row-sub{font-size:.85em;opacity:.75;margin-top:.25em}
+#HoverPreviewConfigPage .hp-row-status{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.35em}
+#HoverPreviewConfigPage .hp-state{display:inline-block;font-size:.79em;border:1px solid #aaa7;border-radius:4px;padding:.3em .45em}
+#HoverPreviewConfigPage .hp-state[data-status=available]{color:#87d3a6;border-color:#58ac7a88}
+#HoverPreviewConfigPage .hp-state[data-status=unknown]{color:#e1c881;border-color:#c5a45b88}
+#HoverPreviewConfigPage .hp-state[data-status=missing],#HoverPreviewConfigPage .hp-state[data-status=localMissing],#HoverPreviewConfigPage .hp-state[data-status=youtubeUnavailable]{color:#ffabab;border-color:#dc737388}
+#HoverPreviewConfigPage .hp-row-body{padding:1em;border-top:1px solid #8885}
+#HoverPreviewConfigPage .hp-candidate{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;padding:.65em 0;border-bottom:1px solid #8883}
+#HoverPreviewConfigPage .hp-candidate-info{flex:1 1 190px;overflow-wrap:anywhere;min-width:0}
+#HoverPreviewConfigPage .hp-actions{display:flex;gap:.4em;flex-wrap:wrap}
+#HoverPreviewConfigPage .hp-actions button,#HoverPreviewConfigPage .hp-candidate button{font-size:.85em}
+#HoverPreviewConfigPage .hp-edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,180px);gap:.6em;margin:.8em 0}
+#HoverPreviewConfigPage .hp-language-order{max-width:420px}
+#HoverPreviewConfigPage .hp-language-order div{display:grid;grid-template-columns:minmax(0,1fr) 2.5em 2.5em;align-items:center;gap:.5em;padding:.35em;border-bottom:1px solid #8884}
+#HoverPreviewConfigPage .hp-language-order button:disabled{opacity:.4}
+#HoverPreviewConfigPage .hp-audit-pagination{display:flex;justify-content:center;align-items:center;gap:1em;padding:1em}
+#HoverPreviewConfigPage .hp-global-row{display:flex;align-items:center;gap:.5em;justify-content:space-between;padding:.5em 0;border-bottom:1px solid #8884;overflow-wrap:anywhere}
+@media(max-width:600px){#HoverPreviewConfigPage .hp-row-head{grid-template-columns:40px 1fr auto}#HoverPreviewConfigPage .hp-row-status{grid-column:2/4;grid-row:2;justify-content:flex-start}#HoverPreviewConfigPage .hp-poster{width:40px;height:56px}#HoverPreviewConfigPage .hp-edit{grid-template-columns:1fr}}
+</style><div data-role="content"><div class="content-primary"><h2>Hover Preview <small>1.1.0</small></h2><nav class="hp-tabs hp-main-tabs" aria-label="Hover Preview">
+<button type="button" data-main-tab="interface" aria-selected="true">Configuration de l’interface</button>
+<button type="button" data-main-tab="trailers" aria-selected="false">Gestion des bandes-annonces</button>
+</nav><div data-main-panel="interface"><p>Configuration globale. Enregistrez puis actualisez Jellyfin Web.</p><form id="hpConfigForm"><nav class="hp-tabs"><button type="button" data-tab="0" aria-selected="true">Général</button><button type="button" data-tab="1" aria-selected="false">Apparence</button><button type="button" data-tab="2" aria-selected="false">Contenu</button><button type="button" data-tab="3" aria-selected="false">Bandes-annonces</button><button type="button" data-tab="4" aria-selected="false">Avancé</button></nav><div class="hp-layout"><div><section data-panel="0" ><h3>Général</h3><div class="hp-fields"><label>Délai ouverture (ms)<input type="number" min="0" max="10000" required id="hpDelayMs" data-key="DelayMs"></label><label>Délai fermeture (ms)<input type="number" min="0" max="10000" required id="hpCloseDelayMs" data-key="CloseDelayMs"></label><label class="hp-check"><input type="checkbox" id="hpMovie" data-key="Movie"><span>Films</span></label><label class="hp-check"><input type="checkbox" id="hpSeries" data-key="Series"><span>Séries</span></label><label class="hp-check"><input type="checkbox" id="hpEpisode" data-key="Episode"><span>Épisodes</span></label><label class="hp-check"><input type="checkbox" id="hpDisableTouch" data-key="DisableTouch"><span>Désactivation tactile</span></label></div><button type="button" data-reset="0">Réinitialiser cette catégorie</button></section><section data-panel="1" hidden><h3>Apparence</h3><div class="hp-fields"><div class="hp-wide">Thèmes : <button type="button" data-theme="default">Original</button> <button type="button" data-theme="violet">Violet</button> <button type="button" data-theme="teal">Sarcelle</button></div><label>Fond<input type="color" id="hpBackground" data-key="Background"></label><label>Accent<input type="color" id="hpAccent" data-key="Accent"></label></div><details class="hp-options"><summary>Couleurs et bordure</summary><div class="hp-fields"><label>Texte<input type="color" id="hpTextColor" data-key="TextColor"></label><label>Couleur bordure<input type="color" id="hpBorderColor" data-key="BorderColor"></label><label>Épaisseur bordure (px)<input type="number" min="0" max="8" required id="hpBorderWidth" data-key="BorderWidth"></label></div></details><details class="hp-options"><summary>Animation</summary><div class="hp-fields"><label>Durée animation (ms)<input type="number" min="0" max="10000" required id="hpAnimationMs" data-key="AnimationMs"></label><label>Animation<select id="hpAnimation" data-key="Animation"><option value="slide">Glissement</option><option value="fade">Fondu</option><option value="scale">Zoom</option><option value="none">Aucune</option></select></label><button type="button" id="hpTestAnimation">Tester l’animation</button></div></details><button type="button" data-reset="1">Réinitialiser cette catégorie</button></section><section data-panel="2" hidden><h3>Contenu</h3><div class="hp-fields"><label class="hp-check"><input type="checkbox" id="hpDate" data-key="Date"><span>Date de sortie</span></label><label class="hp-check"><input type="checkbox" id="hpRuntime" data-key="Runtime"><span>Durée</span></label><label class="hp-check"><input type="checkbox" id="hpRating" data-key="Rating"><span>Note</span></label><label class="hp-check"><input type="checkbox" id="hpOfficialRating" data-key="OfficialRating"><span>Classification</span></label><label class="hp-check"><input type="checkbox" id="hpGenres" data-key="Genres"><span>Genres</span></label><label class="hp-check"><input type="checkbox" id="hpQuality" data-key="Quality"><span>Badges techniques</span></label><label class="hp-check"><input type="checkbox" id="hpOverview" data-key="Overview"><span>Synopsis</span></label><label class="hp-check"><input type="checkbox" id="hpLogo" data-key="Logo"><span>Logo</span></label><label>Format date<select id="hpDateFormat" data-key="DateFormat"><option value="full">Date complète</option><option value="year">Année</option></select></label><label>Style badges<select id="hpBadgeStyle" data-key="BadgeStyle"><option value="filled">Plein</option><option value="outline">Contour</option><option value="plain">Texte</option></select></label></div><details class="hp-options"><summary>Réglages du synopsis</summary><div class="hp-fields"><label>Lignes synopsis<input type="number" min="1" max="30" required id="hpOverviewLines" data-key="OverviewLines"></label></div></details><details class="hp-options"><summary>Ordre des métadonnées</summary><div class="hp-fields"><label>Ordre des blocs<input type="hidden" id="hpMetadataOrder" data-key="MetadataOrder"></label><div id="hpOrder"></div></div></details><details class="hp-options"><summary>Catégories de badges</summary><div class="hp-fields"><label class="hp-check"><input type="checkbox" id="hpResolution" data-key="Resolution"><span>Qualité vidéo</span></label><label class="hp-check"><input type="checkbox" id="hpVideoCodec" data-key="VideoCodec"><span>Encodage vidéo</span></label><label class="hp-check"><input type="checkbox" id="hpDynamicRange" data-key="DynamicRange"><span>Plage dynamique</span></label><label class="hp-check"><input type="checkbox" id="hpAudioCodec" data-key="AudioCodec"><span>Encodage audio</span></label><label class="hp-check"><input type="checkbox" id="hpAudioTech" data-key="AudioTech"><span>Technologie audio</span></label><label class="hp-check"><input type="checkbox" id="hpAudioChannels" data-key="AudioChannels"><span>Canaux audio</span></label></div></details><button type="button" data-reset="2">Réinitialiser cette catégorie</button></section><section data-panel="3" hidden><h3>Bandes-annonces</h3><div class="hp-fields"><p class="hp-wide">Priorité : locale, URL manuelle, puis références Jellyfin. YouTube reste facultatif.</p><label>Délai avant lecture (ms)<input type="number" min="0" max="10000" required id="hpTrailerDelayMs" data-key="TrailerDelayMs"></label><label class="hp-check"><input type="checkbox" id="hpYouTube" data-key="YouTube"><span>Autoriser YouTube</span></label><label class="hp-check"><input type="checkbox" id="hpReturnToImage" data-key="ReturnToImage"><span>Retour à l’image en fin de lecture</span></label></div><button type="button" data-reset="3">Réinitialiser cette catégorie</button></section><section data-panel="4" hidden><h3>Avancé</h3><div class="hp-fields"><div class="hp-wide"><button type="button" id="hpExport">Exporter JSON</button> <button type="button" id="hpImport">Importer JSON</button><input type="file" accept=".json,application/json" id="hpFile" hidden></div></div></section></div><aside><h3>Aperçu en direct</h3><p>Exemple fictif, sans lecture vidéo.</p><div style="padding:12px;background:repeating-conic-gradient(#666 0% 25%,#444 0% 50%) 0 0/24px 24px;border-radius:8px"><div id="hpSample"></div></div></aside></div><p id="hpStatus" role="status"></p><p><button is="emby-button" type="submit" class="raised button-submit block">Enregistrer</button></p></form></div>
+<section data-main-panel="trailers" hidden>
+    <div class="hp-audit-head"><div><h3>Bandes-annonces des films et séries</h3><p>Analyse toutes les bibliothèques. La recherche de nouvelles vidéos se fait en dehors de Jellyfin.</p></div>
+        <button type="button" id="hpScan" class="hp-primary">Lancer l’analyse</button></div>
+    <p id="hpAuditStatus" role="status" aria-live="polite">Aucune analyse lancée.</p>
+    <div id="hpStats" class="hp-stats" hidden></div>
+    <details class="hp-options">
+        <summary>Priorité des langues</summary>
+        <p>À source égale : locale, manuelle, puis distante. Les références sans langue explicite sont classées dans « Autres / inconnues ».</p>
+        <div id="hpLanguages" class="hp-language-order"></div>
+        <button type="button" id="hpSaveLanguages">Enregistrer l’ordre</button>
+    </details>
+    <details class="hp-options">
+        <summary>Blocages globaux <span id="hpGlobalCount"></span></summary>
+        <div id="hpGlobalBlocked"></div>
+    </details>
+    <div class="hp-audit-filters" hidden id="hpFilters">
+        <label>Titre<input type="search" id="hpAuditSearch" placeholder="Rechercher un média"></label>
+        <label>Bibliothèque<select id="hpAuditLibrary"><option value="">Toutes</option></select></label>
+        <label>Type<select id="hpAuditType"><option value="">Tous</option><option value="Movie">Films</option><option value="Series">Séries</option></select></label>
+        <label>Statut<select id="hpAuditFilter">
+            <option value="anomaly">Anomalies / à vérifier</option><option value="all">Tous les médias</option>
+            <option value="missing">Aucune référence</option><option value="localMissing">Fichier local inaccessible</option>
+            <option value="youtubeUnavailable">YouTube indisponible</option><option value="blocked">Bloquée</option>
+            <option value="unknown">Non vérifiable</option><option value="available">Disponible / oEmbed OK</option>
+        </select></label>
+    </div>
+    <p id="hpResultCount"></p>
+    <div id="hpAuditList"></div>
+    <div id="hpAuditPagination" class="hp-audit-pagination" hidden>
+        <button type="button" id="hpPrevious">Précédent</button><span id="hpPageNumber"></span><button type="button" id="hpNext">Suivant</button>
+    </div>
+</section>
+</div></div><script>
 (function () { const page = document.querySelector('#HoverPreviewConfigPage'), id = 'aa2e0913-bf31-4d60-9301-7f38fe684cad', defaults = { "DelayMs": 550, "TrailerDelayMs": 50, "CloseDelayMs": 250, "AnimationMs": 150, "Movie": true, "Series": true, "Episode": true, "Date": true, "Runtime": true, "Rating": true, "OfficialRating": true, "Genres": true, "Quality": true, "Overview": true, "Logo": true, "YouTube": true, "DisableTouch": true, "Background": "#141720", "Accent": "#484f69", "TextColor": "#ffffff", "BorderColor": "#ffffff", "BorderWidth": 1, "Animation": "slide", "OverviewLines": 5, "DateFormat": "full", "MetadataOrder": "technical,date,runtime,rating,classification,genres,overview", "BadgeStyle": "filled", "ReturnToImage": true, "Resolution": true, "VideoCodec": true, "DynamicRange": true, "AudioCodec": true, "AudioTech": true, "AudioChannels": true }, groups = [["DelayMs", "CloseDelayMs", "Movie", "Series", "Episode", "DisableTouch"], ["AnimationMs", "Background", "Accent", "TextColor", "BorderColor", "BorderWidth", "Animation"], ["Date", "Runtime", "Rating", "OfficialRating", "Genres", "Quality", "Overview", "Logo", "OverviewLines", "DateFormat", "MetadataOrder", "BadgeStyle", "Resolution", "VideoCodec", "DynamicRange", "AudioCodec", "AudioTech", "AudioChannels"], ["TrailerDelayMs", "YouTube", "ReturnToImage"], []]; let config; const el = k => page.querySelector('#hp' + k), fixed = { "Opacity": 100, "Position": "auto", "LogoHeight": 70, "Diagnostic": false, "ResolutionColor": "#4479ba", "VideoCodecColor": "#805487", "DynamicRangeColor": "#a67b36", "AudioCodecColor": "#408e7e", "AudioTechColor": "#8c659c", "AudioChannelsColor": "#626c7a" }, keys = Object.keys(defaults), order = defaults.MetadataOrder.split(','); function valid(k, v) { const e = el(k), d = defaults[k]; if (typeof d === 'boolean')
     return typeof v === 'boolean' ? v : d; if (typeof d === 'number')
     return typeof v === 'number' && Number.isFinite(v) ? Math.max(+e.min, Math.min(+e.max, Math.round(v))) : d; if (e.type === 'color')
@@ -88,4 +162,366 @@ finally {
 finally {
     Dashboard.hideLoadingMsg();
 } }); fill(defaults); })();
+(function () {
+    'use strict';
+    const page = document.querySelector('#HoverPreviewConfigPage');
+    if (!page || page.dataset.auditInitialized) return;
+    page.dataset.auditInitialized = 'true';
+    const $ = id => page.querySelector('#hp' + id);
+    const labels = {
+        missing: 'Aucune référence', available: 'Disponible', unknown: 'Non vérifiable',
+        localMissing: 'Local inaccessible', youtubeUnavailable: 'YouTube indisponible (oEmbed)', blocked: 'Bloquée'
+    };
+    const sourceNames = { local: 'Locale', manual: 'Manuelle', native: 'Jellyfin' };
+    const providerNames = { youtube: 'YouTube', vimeo: 'Vimeo', dailymotion: 'Dailymotion', direct: 'Vidéo directe', local: 'Fichier local', unsupported: 'Format inconnu' };
+    const languageNames = { fr: 'Français', original: 'Version originale', en: 'Anglais', other: 'Autres / inconnues' };
+    let rows = [], selected = '', currentPage = 0, scanning = false, settingsLoaded = false, busy = false;
+    let languageOrder = Object.keys(languageNames), globalBlocked = [];
+    const PAGE_SIZE = 25;
+    const node = (tag, text, cls) => {
+        const n = document.createElement(tag);
+        if (text !== undefined) n.textContent = text;
+        if (cls) n.className = cls;
+        return n;
+    };
+    const button = (text, fn, disabled = false) => {
+        const b = node('button', text);
+        b.type = 'button';
+        b.disabled = disabled || busy || scanning;
+        b.onclick = fn;
+        return b;
+    };
+    const status = text => { $('AuditStatus').textContent = text; };
+    const idValid = id => /^[0-9a-f]{32}$/i.test(id || '');
+    const api = async (path, body) => {
+        const url = ApiClient.getUrl('HoverPreview/Trailers/' + path);
+        if (body === undefined) return ApiClient.getJSON(url);
+        return ApiClient.ajax({ url, type: 'POST', data: JSON.stringify(body), contentType: 'application/json', dataType: 'json' });
+    };
+    const errorText = e => {
+        const code = e?.status || e?.statusCode;
+        return code ? 'Erreur HTTP ' + code + '.' : 'Action impossible. Vérifiez le serveur et réessayez.';
+    };
+    function safeLink(url) {
+        try {
+            const u = new URL(url);
+            if (u.protocol === 'https:' && !u.username && !u.password && !u.port) return u.href;
+        } catch { }
+        return null;
+    }
+    function externalLink(url) {
+        const href = safeLink(url);
+        if (!href) return null;
+        const a = node('a', 'Ouvrir');
+        a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        return a;
+    }
+    function flags(row) {
+        const set = new Set([row.status]);
+        for (const c of row.trailers) {
+            if (c.blockedBy) set.add('blocked');
+            else if (c.status !== 'available') set.add(c.status);
+        }
+        return set;
+    }
+    function isAnomaly(row) { return [...flags(row)].some(s => s !== 'available'); }
+    function badge(key) {
+        const b = node('span', labels[key] || key, 'hp-state');
+        b.dataset.status = key;
+        return b;
+    }
+    function renderSettings() {
+        const order = $('Languages');
+        order.replaceChildren();
+        languageOrder.forEach((key, index) => {
+            const line = node('div');
+            line.append(node('span', languageNames[key]));
+            for (const delta of [-1, 1]) {
+                const b = button(delta < 0 ? '↑' : '↓', () => {
+                    const i = index + delta;
+                    [languageOrder[index], languageOrder[i]] = [languageOrder[i], languageOrder[index]];
+                    renderSettings();
+                }, !settingsLoaded || index + delta < 0 || index + delta >= languageOrder.length);
+                b.setAttribute('aria-label', (delta < 0 ? 'Monter ' : 'Descendre ') + languageNames[key]);
+                line.append(b);
+            }
+            order.append(line);
+        });
+        $('SaveLanguages').disabled = !settingsLoaded || scanning || busy;
+        $('GlobalCount').textContent = '(' + globalBlocked.length + ')';
+        const list = $('GlobalBlocked');
+        list.replaceChildren();
+        if (!globalBlocked.length) list.append(node('p', 'Aucun blocage global.'));
+        globalBlocked.forEach(key => {
+            const row = node('div', undefined, 'hp-global-row');
+            row.append(node('span', key), button('Débloquer', () => mutate(async () => {
+                await api('unblock', { key, scope: 'global', blocked: false });
+                await loadSettings(true);
+                // All scan rows could be affected. Avoid showing a stale global block as authoritative.
+                for (const row of rows) {
+                    for (const candidate of row.trailers) if (candidate.key === key && candidate.blockedBy === 'global') {
+                        candidate.blockedBy = (row.itemBlocked || []).includes(key) ? 'item' : null;
+                        if (candidate.provider === 'youtube') candidate.status = 'unknown';
+                    }
+                    recompute(row);
+                }
+                if (rows.length) renderStats();
+                status('Blocage supprimé. Relancez l’analyse pour vérifier à nouveau les liens.');
+            })));
+            list.append(row);
+        });
+    }
+    async function loadSettings(force = false) {
+        if (settingsLoaded && !force) return;
+        const result = await api('settings');
+        if (!Array.isArray(result.languageOrder) || !Array.isArray(result.globalBlocked)) throw Error('Paramètres invalides');
+        languageOrder = result.languageOrder.slice();
+        globalBlocked = result.globalBlocked.slice();
+        settingsLoaded = true;
+        renderSettings();
+    }
+    $('SaveLanguages').onclick = () => mutate(async () => {
+        await api('settings', { order: languageOrder.slice() });
+        status('Ordre des langues enregistré. Actualisez Jellyfin Web pour appliquer les changements.');
+    });
+    function updateFilters() {
+        const select = $('AuditLibrary'), previous = select.value;
+        select.replaceChildren(new Option('Toutes', ''));
+        [...new Set(rows.flatMap(r => r.libraries || []))].filter(Boolean).sort((a,b) => a.localeCompare(b, 'fr')).forEach(value => select.add(new Option(value, value)));
+        select.value = [...select.options].some(o => o.value === previous) ? previous : '';
+    }
+    function renderStats() {
+        const stats = $('Stats');
+        stats.replaceChildren();
+        const available = rows.filter(r => r.status === 'available').length;
+        const count = key => rows.filter(r => flags(r).has(key)).length;
+        const data = [
+            [rows.length, 'Médias analysés'],
+            [rows.length ? Math.round(100 * available / rows.length) + ' %' : '0 %', 'Disponibilité constatée'],
+            [available, 'Disponible (local / oEmbed)'],
+            [count('missing'), 'Sans référence'],
+            [count('localMissing'), 'Locaux inaccessibles'],
+            [count('youtubeUnavailable'), 'YouTube indisponibles'],
+            [count('unknown'), 'À vérifier'],
+            [count('blocked'), 'Avec blocage']
+        ];
+        for (const [value, title] of data) {
+            const card = node('div', undefined, 'hp-stat');
+            card.append(node('strong', String(value)), node('span', title));
+            stats.append(card);
+        }
+    }
+    function invalidateScan(message) {
+        rows = []; selected = ''; currentPage = 0;
+        $('Stats').hidden = true; $('Filters').hidden = true;
+        $('AuditList').replaceChildren(); $('ResultCount').textContent = '';
+        $('AuditPagination').hidden = true;
+        status(message);
+    }
+    async function mutate(fn) {
+        if (busy || scanning) return;
+        busy = true;
+        $('Scan').disabled = true;
+        renderSettings();
+        try { await fn(); }
+        catch (e) { status(errorText(e)); }
+        finally { busy = false; $('Scan').disabled = false; renderSettings(); renderRows(); }
+    }
+    async function refreshRow(id) {
+        const refreshed = await api(id + '/audit');
+        const index = rows.findIndex(r => r.id === id);
+        if (index >= 0) rows[index] = refreshed;
+        renderStats();
+    }
+    function openRow(row) {
+        const holder = node('div', undefined, 'hp-row-body');
+        holder.append(node('h4', 'Références disponibles'));
+        if (!row.trailers.length) holder.append(node('p', 'Aucune bande-annonce référencée.'));
+        for (const c of row.trailers) {
+            const line = node('div', undefined, 'hp-candidate'), info = node('div', undefined, 'hp-candidate-info');
+            const title = node('strong', (sourceNames[c.source] || c.source) + ' · ' + (providerNames[c.provider] || c.provider));
+            info.append(title, node('div', (c.name || '') + ' · ' + (languageNames[c.language] || 'Inconnue'), 'hp-row-sub'));
+            if (c.url) info.append(node('div', c.url, 'hp-row-sub'));
+            line.append(info, badge(c.blockedBy ? 'blocked' : c.status));
+            const link = externalLink(c.url);
+            if (link) line.append(link);
+            if (c.provider !== 'unsupported') {
+                if (c.source !== 'manual') {
+                    const langSelect = node('select');
+                    langSelect.setAttribute('aria-label', 'Langue de ' + (c.name || 'la bande-annonce'));
+                    Object.entries(languageNames).forEach(([key, name]) => langSelect.add(new Option(name, key)));
+                    langSelect.value = c.language || 'other';
+                    langSelect.disabled = busy || scanning;
+                    langSelect.onchange = () => mutate(async () => {
+                        await api(row.id + '/language', { key: c.key, language: langSelect.value });
+                        await refreshRow(row.id);
+                        status('Langue enregistrée. Actualisez Jellyfin Web pour appliquer.');
+                    });
+                    line.append(langSelect);
+                }
+                const action = (scope, block) => mutate(async () => {
+                    if (block && !window.confirm(scope === 'global' ? 'Bloquer cette vidéo pour tous les médias ?' : 'Bloquer cette bande-annonce pour ce média ?')) return;
+                    await api(row.id + '/block', { key: c.key, scope, blocked: block });
+                    if (scope === 'global') {
+                        await loadSettings(true);
+                        // Preserve the scanned list and mark matching references; on unblock of a global
+                        // rule outside this row, a new full scan is needed to verify availability again.
+                        for (const r of rows) for (const candidate of r.trailers)
+                            if (candidate.key === c.key) {
+                                if (block) candidate.blockedBy = 'global';
+                                else if (candidate.blockedBy === 'global') { candidate.blockedBy = (r.itemBlocked || []).includes(c.key) ? 'item' : null; if (candidate.provider === 'youtube') candidate.status = 'unknown'; }
+                            }
+                        for (const r of rows) recompute(r);
+                    }
+                    await refreshRow(row.id);
+                    status('Blocage mis à jour. Actualisez Jellyfin Web pour appliquer.');
+                });
+                if (c.blockedBy) line.append(button(c.blockedBy === 'global' ? 'Débloquer globalement' : 'Débloquer ce média', () => action(c.blockedBy, false)));
+                else line.append(button('Bloquer ce média', () => action('item', true)), button('Bloquer globalement', () => action('global', true)));
+            }
+            holder.append(line);
+        }
+        // Rules for references that have disappeared remain in force and can still be removed.
+        for (const key of (row.itemBlocked || []).filter(key => !row.trailers.some(c => c.key === key && c.blockedBy === 'item'))) {
+            const line = node('div', undefined, 'hp-global-row');
+            line.append(node('span', 'Blocage média : ' + key), button('Débloquer', () => mutate(async () => {
+                await api(row.id + '/block', { key, scope: 'item', blocked: false });
+                await refreshRow(row.id);
+                status('Blocage média supprimé.');
+            })));
+            holder.append(line);
+        }
+        holder.append(node('h4', 'URL manuelle'));
+        const manual = row.trailers.find(c => c.source === 'manual');
+        const form = node('div', undefined, 'hp-edit');
+        const urlLabel = node('label', 'Lien HTTPS (YouTube, Dailymotion, Vimeo, MP4 ou WebM)');
+        const url = node('input');
+        url.type = 'url'; url.maxLength = 2048; url.placeholder = 'https://…'; url.value = manual?.url || '';
+        urlLabel.append(url);
+        const langLabel = node('label', 'Langue');
+        const lang = node('select');
+        Object.entries(languageNames).forEach(([key, title]) => lang.add(new Option(title, key)));
+        lang.value = manual?.language || 'fr';
+        langLabel.append(lang); form.append(urlLabel, langLabel);
+        holder.append(form);
+        const actions = node('div', undefined, 'hp-actions');
+        actions.append(button('Enregistrer l’URL', () => {
+            if (!url.value.trim() || !url.checkValidity() || !safeLink(url.value.trim())) {
+                status('Saisissez une URL HTTPS valide.'); url.focus(); return;
+            }
+            mutate(async () => {
+                await api(row.id + '/manual', { url: url.value.trim(), language: lang.value });
+                await refreshRow(row.id);
+                status('URL enregistrée. Actualisez Jellyfin Web pour appliquer.');
+            });
+        }));
+        if (row.hasManual) actions.append(button('Supprimer l’URL', () => {
+            if (!window.confirm('Supprimer l’URL manuelle de ce média ?')) return;
+            mutate(async () => {
+                await api(row.id + '/manual', { url: '', language: 'other' });
+                await refreshRow(row.id);
+                status('URL manuelle supprimée.');
+            });
+        }));
+        holder.append(actions);
+        return holder;
+    }
+    function recompute(row) {
+        const usable = row.trailers.filter(c => !c.blockedBy);
+        row.status = !row.trailers.length ? 'missing' : !usable.length ? 'blocked' : usable.some(c => c.status === 'available') ? 'available' :
+            usable.some(c => c.status === 'unknown') ? 'unknown' : usable.some(c => c.status === 'localMissing') ? 'localMissing' : 'youtubeUnavailable';
+    }
+    function renderRows() {
+        if ($('Filters').hidden) return;
+        const search = $('AuditSearch').value.trim().toLocaleLowerCase('fr');
+        const library = $('AuditLibrary').value, type = $('AuditType').value, filter = $('AuditFilter').value;
+        const filtered = rows.filter(r =>
+            (!search || r.title.toLocaleLowerCase('fr').includes(search)) &&
+            (!type || r.type === type) && (!library || r.libraries.includes(library)) &&
+            (filter === 'all' || (filter === 'anomaly' ? isAnomaly(r) : flags(r).has(filter))));
+        const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        currentPage = Math.min(currentPage, pages - 1);
+        $('ResultCount').textContent = filtered.length + ' média(s) correspondant aux filtres.';
+        $('AuditPagination').hidden = filtered.length <= PAGE_SIZE;
+        $('Previous').disabled = currentPage <= 0;
+        $('Next').disabled = currentPage >= pages - 1;
+        $('PageNumber').textContent = (currentPage + 1) + ' / ' + pages;
+        const list = $('AuditList');
+        list.replaceChildren();
+        for (const row of filtered.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE)) {
+            if (!idValid(row.id)) continue;
+            const card = node('article', undefined, 'hp-audit-row'), head = node('div', undefined, 'hp-row-head');
+            const poster = node('img', undefined, 'hp-poster');
+            poster.alt = ''; poster.loading = 'lazy';
+            poster.src = ApiClient.getUrl('Items/' + row.id + '/Images/Primary', { maxWidth: 96, quality: 80 });
+            poster.onerror = () => { poster.removeAttribute('src'); };
+            const title = node('div', undefined, 'hp-row-title'), link = node('a', row.title + (row.year ? ' (' + row.year + ')' : ''));
+            link.href = '#/details?id=' + row.id + '&serverId=' + encodeURIComponent(ApiClient.serverId?.() || '');
+            link.target = '_blank'; link.rel = 'noopener';
+            title.append(link, node('div', (row.type === 'Movie' ? 'Film' : 'Série') + ' · ' + (row.libraries.join(', ') || 'Bibliothèque inconnue'), 'hp-row-sub'));
+            const states = node('div', undefined, 'hp-row-status');
+            flags(row).forEach(k => states.append(badge(k)));
+            const toggle = button(selected === row.id ? 'Fermer' : 'Gérer', () => {
+                selected = selected === row.id ? '' : row.id; renderRows();
+            });
+            toggle.setAttribute('aria-expanded', String(selected === row.id));
+            head.append(poster, title, states, toggle);
+            card.append(head);
+            if (selected === row.id) card.append(openRow(row));
+            list.append(card);
+        }
+        if (!filtered.length) list.append(node('p', 'Aucun média pour ces filtres.'));
+    }
+    for (const id of ['AuditSearch','AuditLibrary','AuditType','AuditFilter']) $(id).addEventListener(id === 'AuditSearch' ? 'input' : 'change', () => {
+        currentPage = 0; selected = ''; renderRows();
+    });
+    $('Previous').onclick = () => { currentPage--; selected = ''; renderRows(); };
+    $('Next').onclick = () => { currentPage++; selected = ''; renderRows(); };
+    $('Scan').onclick = async () => {
+        if (scanning || busy) return;
+        scanning = true; $('Scan').disabled = true;
+        invalidateScan('Analyse en cours…');
+        renderSettings();
+        try {
+            await loadSettings();
+            const collected = new Map();
+            let startIndex = 0, total = null;
+            while (total === null || startIndex < total) {
+                if (!page.isConnected) return;
+                const batch = await api('scan?startIndex=' + startIndex + '&limit=16');
+                if (!Array.isArray(batch.items) || !Number.isInteger(batch.total) || batch.total < 0) throw Error('Réponse invalide');
+                total = batch.total;
+                if (!batch.items.length) {
+                    if (startIndex < total) throw Error('Analyse incomplète');
+                    break;
+                }
+                batch.items.forEach(row => collected.set(row.id, row));
+                startIndex += batch.items.length;
+                // Render just the progress label, not thousands of rows during the scan.
+                status('Analyse en cours : ' + Math.min(startIndex, total) + ' / ' + total + '…');
+            }
+            rows = [...collected.values()].sort((a,b) => a.title.localeCompare(b.title, 'fr'));
+            updateFilters();
+            $('Stats').hidden = false; $('Filters').hidden = false;
+            renderStats();
+            status('Analyse terminée. Les vérifications YouTube sont indicatives ; les liens non vérifiables ne sont pas déclarés invalides.');
+        } catch (e) { invalidateScan('Analyse interrompue. ' + errorText(e)); }
+        finally {
+            scanning = false; $('Scan').disabled = false;
+            renderSettings(); renderRows();
+        }
+    };
+    page.querySelectorAll('[data-main-tab]').forEach(b => {
+        b.onclick = async () => {
+            page.querySelectorAll('[data-main-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+            page.querySelectorAll('[data-main-panel]').forEach(x => x.hidden = x.dataset.mainPanel !== b.dataset.mainTab);
+            if (b.dataset.mainTab === 'trailers') {
+                try { await loadSettings(); }
+                catch (e) { status(errorText(e)); }
+            }
+        };
+    });
+    renderSettings();
+})();
+
 </script></div>

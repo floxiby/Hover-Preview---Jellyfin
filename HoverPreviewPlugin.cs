@@ -20,5 +20,5 @@ public sealed class HoverPreviewPlugin : BasePlugin<HoverPreviewConfiguration>, 
 
     public override string Name => "Hover Preview";
     public override Guid Id => Guid.Parse("aa2e0913-bf31-4d60-9301-7f38fe684cad");
-    public override string Description => "Standalone hover cards for movies, series and episodes in Jellyfin Web.";
+    public override string Description => "Standalone hover cards for movies, series and episodes in Jellyfin Web, with trailer management.";
 }

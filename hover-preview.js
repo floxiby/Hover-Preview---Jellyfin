@@ -202,34 +202,33 @@
         const url = `${apiUrl(`/Items/${encodeURIComponent(id)}/Images/${type}`)}?maxWidth=840&quality=80`;
         return url;
     }
-    async function findLocalTrailer(item, signal) {
-        if (!/^[0-9a-f]{32}$/i.test(item.Id || '') || !['Movie', 'Series', 'Episode'].includes(item.Type) || item.LocalTrailerCount === 0)
-            return null;
-        return cachedRequest(trailerCache, 'trailer', item.Id, signal, async (ctx) => {
-            const data = await ctx.client.getJSON(apiUrl(`/Items/${item.Id}/LocalTrailers?userId=${encodeURIComponent(ctx.user)}`));
-            return (Array.isArray(data) ? data : data?.Items || [])[0] || null;
+    function findTrailers(item, signal) {
+        if (!/^[0-9a-f]{32}$/i.test(item.Id || ''))
+            return Promise.resolve([]);
+        return cachedRequest(trailerCache, 'trailer', item.Id, signal, async ctx => {
+            const result = await ctx.client.getJSON(apiUrl('/HoverPreview/Trailers/' + item.Id));
+            if (!Array.isArray(result)) throw new Error('Trailer response unavailable');
+            return result.filter(c => c && (c.provider !== 'youtube' || enabled('YouTube')));
         });
     }
-    function externalTrailer(item) {
-        if (!enabled('YouTube'))
-            return '';
-        for (const entry of (Array.isArray(item.RemoteTrailers) ? item.RemoteTrailers : [])) {
-            try {
-                const u = new URL(entry.Url);
-                if (u.protocol !== 'https:' || u.username || u.password || u.port)
-                    continue;
-                let id = '';
-                if (u.hostname === 'youtu.be')
-                    id = u.pathname.slice(1);
-                else if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com'].includes(u.hostname))
-                    id = u.searchParams.get('v') || u.pathname.match(/^\/embed\/([\w-]{11})$/)?.[1];
-                if (!/^[\w-]{11}$/.test(id || ''))
-                    continue;
-                return `https://www.youtube-nocookie.com/embed/${id}?autoplay=${OPTIONS.trailerAutoplay ? 1 : 0}&mute=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    function externalPlayer(candidate) {
+        try {
+            const u = new URL(candidate.url);
+            if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+            if (candidate.provider === 'youtube' && u.hostname === 'www.youtube.com') {
+                const id = u.searchParams.get('v');
+                if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) return null;
+                return { origin: 'https://www.youtube-nocookie.com', src: 'https://www.youtube-nocookie.com/embed/' + id +
+                    '?autoplay=1&mute=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin) };
             }
-            catch { /* invalid URL */ }
-        }
-        return '';
+            if (candidate.provider === 'vimeo' && u.hostname === 'vimeo.com' && /^\/[0-9]{1,20}$/.test(u.pathname))
+                return { origin: 'https://player.vimeo.com', src: 'https://player.vimeo.com/video' + u.pathname + '?autoplay=1&muted=1' };
+            if (candidate.provider === 'dailymotion' && u.hostname === 'www.dailymotion.com' && /^\/video\/[A-Za-z0-9]{1,32}$/.test(u.pathname))
+                return { origin: 'https://www.dailymotion.com', src: 'https://www.dailymotion.com/embed' + u.pathname + '?autoplay=1&mute=1' };
+            if (candidate.provider === 'direct' && /\.(mp4|webm)$/i.test(u.pathname))
+                return { src: u.href, direct: true };
+        } catch { /* malformed URL */ }
+        return null;
     }
     const playerCleanup = new WeakMap();
     function disposePlayer(root) {
@@ -392,113 +391,163 @@
         root.append(hero, body);
         root.addEventListener('pointerenter', () => { overPopup = true; cancelClose(); });
         root.addEventListener('pointerleave', () => { overPopup = false; scheduleClose(); });
-        const external = externalTrailer(item);
         const signal = abort.signal, ctx = sessionContext();
         const isActive = () => { try {
             return popup === root && root.isConnected && !signal.aborted && sessionContext() === ctx;
-        }
-        catch {
-            return false;
-        } };
-        const finish = () => { if (enabled('ReturnToImage') && isActive()) {
+        } catch { return false; } };
+        let candidates = [], position = 0, attempt = 0;
+        const finish = () => {
+            if (!enabled('ReturnToImage') || !isActive()) return;
+            attempt++;
             disposePlayer(root);
             trailerSection.replaceChildren(trailerButton);
             trailerButton.disabled = false;
             trailerButton.textContent = 'Revoir la bande-annonce';
-        } };
-        trailerButton.addEventListener('click', async () => {
-            if (trailerButton.disabled || trailerSection.querySelector('iframe,video'))
+        };
+        function noTrailer(failed) {
+            if (!isActive()) return;
+            trailerSection.replaceChildren(trailerButton);
+            if (!enabled('YouTube') && !candidates.length) {
+                trailerSection.style.display = 'none';
                 return;
-            clearTimeout(trailerTimer);
-            trailerTimer = null;
-            trailerButton.disabled = true;
-            trailerButton.textContent = 'Recherche de bande-annonce…';
-            const current = isActive();
-            if (!current)
-                return;
-            let local = null;
-            try {
-                local = await findLocalTrailer(item, signal);
             }
-            catch { /* optional */ }
-            if (!isActive())
-                return;
-            if (/^[0-9a-f]{32}$/i.test(local?.Id || '')) {
+            trailerSection.style.display = '';
+            trailerButton.disabled = !failed;
+            trailerButton.textContent = failed ? 'Bande-annonce indisponible · Réessayer' : 'Aucune bande-annonce référencée';
+        }
+        function playNext() {
+            if (!isActive()) return;
+            const currentAttempt = ++attempt;
+            disposePlayer(root);
+            const c = candidates[position++];
+            if (!c) { noTrailer(candidates.length > 0); return; }
+            const isCurrent = () => isActive() && currentAttempt === attempt;
+            const next = () => { if (isCurrent()) playNext(); };
+            const alternative = () => {
+                if (position >= candidates.length) return;
+                const button = dom('button', 'shp-sound', 'Autre bande-annonce');
+                button.type = 'button';
+                button.onclick = next;
+                trailerSection.append(button);
+            };
+            const playable = c.provider === 'local' ? null : externalPlayer(c);
+            if (c.provider === 'local' || playable?.direct) {
+                let src = playable?.src || '';
+                if (c.provider === 'local') {
+                    if (!/^[0-9a-f]{32}$/i.test(c.localId || '')) { next(); return; }
+                    try {
+                        const authUrl = getApiClient()?.getItemDownloadUrl?.(c.localId) || '';
+                        const u = new URL(authUrl, baseUrl() + '/');
+                        if (authUrl && u.origin === new URL(baseUrl()).origin && !u.username && !u.password && ['http:', 'https:'].includes(u.protocol))
+                            src = u.href;
+                    } catch { /* invalid local URL */ }
+                }
+                if (!src) { next(); return; }
                 const video = document.createElement('video');
                 video.controls = OPTIONS.trailerControls;
                 video.playsInline = true;
                 video.muted = OPTIONS.previewMuted;
                 video.preload = 'none';
-                // A trailer is an ordinary Jellyfin item; use an authenticated playable URL.
-                const client = getApiClient();
-                const authUrl = client?.getItemDownloadUrl?.(local.Id) || '';
-                try {
-                    const u = new URL(authUrl, baseUrl() + '/');
-                    if (authUrl && u.origin === new URL(baseUrl()).origin && !u.username && !u.password && ['http:', 'https:'].includes(u.protocol))
-                        video.src = u.href;
-                }
-                catch { /* invalid URL */ }
                 video.referrerPolicy = 'no-referrer';
-                if (video.src) {
-                    const sound = dom('button', 'shp-sound', 'Activer le son');
-                    sound.type = 'button';
-                    sound.onclick = () => { video.muted = !video.muted; sound.textContent = video.muted ? 'Activer le son' : 'Couper le son'; };
-                    trailerSection.replaceChildren(video, sound);
-                    trailerSection.style.display = "";
-                    video.addEventListener('ended', finish, { once: true });
-                    video.play().catch(() => { });
-                    return;
-                }
-            }
-            if (external) {
-                const frame = document.createElement('iframe');
-                frame.title = 'Bande-annonce';
-                frame.src = external;
-                // Keep autoplay delegation for browsers that support it; encrypted-media is unnecessary.
-                frame.allow = 'autoplay; picture-in-picture';
-                frame.allowFullscreen = true;
-                frame.referrerPolicy = 'strict-origin-when-cross-origin';
-                const fallback = dom('a', 'shp-trailer-link', 'Ouvrir sur YouTube si la vidéo ne fonctionne pas');
-                fallback.href = 'https://www.youtube.com/watch?v=' + new URL(external).pathname.split('/').pop();
-                fallback.target = '_blank';
-                fallback.rel = 'noopener noreferrer';
                 const sound = dom('button', 'shp-sound', 'Activer le son');
                 sound.type = 'button';
-                let muted = true;
-                sound.onclick = () => { muted = !muted; frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: muted ? 'mute' : 'unMute', args: [] }), 'https://www.youtube-nocookie.com'); sound.textContent = muted ? 'Activer le son' : 'Couper le son'; };
+                sound.onclick = () => { video.muted = !video.muted; sound.textContent = video.muted ? 'Activer le son' : 'Couper le son'; };
+                trailerSection.replaceChildren(video, sound);
+                trailerSection.style.display = '';
+                alternative();
+                const onError = () => next();
+                video.addEventListener('error', onError, { once: true });
+                video.addEventListener('ended', finish, { once: true });
+                // Remove listeners before clearing src: disposing a player must never start another.
+                playerCleanup.set(root, () => {
+                    video.removeEventListener('error', onError);
+                    video.removeEventListener('ended', finish);
+                });
+                video.src = src;
+                video.play().catch(e => { if (e?.name === 'NotSupportedError') next(); });
+                return;
+            }
+            if (!playable) { next(); return; }
+            const frame = document.createElement('iframe');
+            frame.title = 'Bande-annonce';
+            frame.allow = 'autoplay; picture-in-picture; fullscreen';
+            frame.allowFullscreen = true;
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            const fallback = dom('a', 'shp-trailer-link', 'Ouvrir la bande-annonce sur le site source');
+            fallback.href = c.url;
+            fallback.target = '_blank';
+            fallback.rel = 'noopener noreferrer';
+            const sound = dom('button', 'shp-sound', 'Activer le son');
+            sound.type = 'button';
+            let muted = true;
+            const send = msg => frame.contentWindow?.postMessage(JSON.stringify(msg), playable.origin);
+            if (c.provider === 'youtube' || c.provider === 'vimeo') {
+                sound.onclick = () => {
+                    muted = !muted;
+                    if (c.provider === 'youtube')
+                        send({ event: 'command', func: muted ? 'mute' : 'unMute', args: [] });
+                    else send({ method: 'setVolume', value: muted ? 0 : 1 });
+                    sound.textContent = muted ? 'Activer le son' : 'Couper le son';
+                };
                 trailerSection.replaceChildren(frame, sound, fallback);
-                if (enabled('ReturnToImage')) {
-                    const origin = 'https://www.youtube-nocookie.com';
-                    const send = msg => frame.contentWindow?.postMessage(JSON.stringify(msg), origin);
-                    const listen = e => { if (!isActive() || e.origin !== origin || e.source !== frame.contentWindow)
-                        return; let d; try {
-                        d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+            } else {
+                // Dailymotion's player controls handle audio; its legacy iframe API is not guaranteed.
+                trailerSection.replaceChildren(frame, fallback);
+            }
+            trailerSection.style.display = '';
+            alternative();
+            let interval;
+            const listen = e => {
+                if (!isCurrent() || e.origin !== playable.origin || e.source !== frame.contentWindow) return;
+                let d;
+                try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+                if (c.provider === 'youtube') {
+                    if (d?.event === 'onReady') {
+                        send({ event: 'command', func: 'addEventListener', args: ['onStateChange'] });
+                        send({ event: 'command', func: 'addEventListener', args: ['onError'] });
                     }
-                    catch {
-                        return;
-                    } if (d?.event === 'onReady')
-                        send({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }); if ((d?.event === 'onStateChange' && d.info === 0) || (d?.event === 'infoDelivery' && d.info?.playerState === 0)) {
-                        cleanup();
-                        finish();
-                    } };
-                    let interval;
-                    const cleanup = () => { clearInterval(interval); window.removeEventListener('message', listen); };
-                    playerCleanup.set(root, cleanup);
-                    window.addEventListener('message', listen);
-                    frame.addEventListener('load', () => { if (!frame.isConnected)
-                        return; send({ event: 'listening', id: 'shp-player' }); send({ event: 'command', func: 'addEventListener', args: ['onStateChange'] }); });
-                    interval = setInterval(() => { if (!isActive() || !frame.isConnected) {
-                        cleanup();
-                        return;
-                    } send({ event: 'listening', id: 'shp-player' }); }, 1000);
+                    if (d?.event === 'onError') { next(); return; }
+                    if ((d?.event === 'onStateChange' && d.info === 0) || (d?.event === 'infoDelivery' && d.info?.playerState === 0)) finish();
+                } else if (c.provider === 'vimeo') {
+                    if (d?.event === 'ready') subscribe();
+                    if (d?.event === 'ended') finish();
+                    if (d?.event === 'error' && !d.data?.method) next();
                 }
+            };
+            const subscribe = () => {
+                if (c.provider === 'youtube') {
+                    send({ event: 'listening', id: 'shp-player' });
+                    send({ event: 'command', func: 'addEventListener', args: ['onStateChange'] });
+                    send({ event: 'command', func: 'addEventListener', args: ['onError'] });
+                } else if (c.provider === 'vimeo') {
+                    send({ method: 'addEventListener', value: 'ended' });
+                    send({ method: 'addEventListener', value: 'error' });
+                }
+            };
+            const cleanup = () => { clearInterval(interval); window.removeEventListener('message', listen); };
+            playerCleanup.set(root, cleanup);
+            if (c.provider === 'youtube' || c.provider === 'vimeo') {
+                window.addEventListener('message', listen);
+                frame.addEventListener('load', () => { if (isCurrent()) subscribe(); }, { once: true });
+                if (c.provider === 'youtube')
+                    interval = setInterval(() => { if (isCurrent() && frame.isConnected) send({ event: 'listening', id: 'shp-player' }); else cleanup(); }, 1000);
             }
-            else {
-                if (!enabled('YouTube'))
-                    trailerSection.remove();
-                else
-                    trailerButton.textContent = 'Aucune bande-annonce référencée';
-            }
+            frame.addEventListener('error', next, { once: true });
+            frame.src = playable.src;
+        }
+        trailerButton.addEventListener('click', async () => {
+            if (trailerButton.disabled || trailerSection.querySelector('iframe,video')) return;
+            clearTimeout(trailerTimer);
+            trailerTimer = null;
+            trailerButton.disabled = true;
+            trailerButton.textContent = 'Recherche de bande-annonce…';
+            if (!isActive()) return;
+            try { candidates = await findTrailers(item, signal); }
+            catch { if (isActive()) noTrailer(true); return; }
+            if (!isActive()) return;
+            position = 0;
+            if (!candidates.length) noTrailer(false);
+            else playNext();
         });
         return root;
     }
